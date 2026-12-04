@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicinal Plants (Pharmacognosy) Project | Group 4 Clinical 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              50: '#FDF8F9',
+              100: '#F9ECEF',
+              200: '#F0D0D8',
+              300: '#E2A8B6',
+              400: '#CC758B',
+              500: '#B04A65',
+              600: '#8A2446',
+              700: '#6D1A36',
+              800: '#58132B',
+              900: '#4A0E23',
+              950: '#2E0714',
+            },
+            gold: {
+              300: '#F3E0A6',
+              400: '#E5C66B',
+              500: '#D4AF37',
+              600: '#B59022',
+            },
+            ivory: '#FDF8F9',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8F9;
+      color: #2E0714;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .burgundy-hero {
+      background: radial-gradient(circle at 20% 20%, #8A2446 0%, #6D1A36 45%, #4A0E23 100%);
+    }
+
+    .gold-border {
+      border-color: #D4AF37;
+    }
+
+    .card-elevated {
+      background: #FFFFFF;
+      border: 1px solid rgba(109, 26, 54, 0.14);
+      box-shadow: 0 10px 28px -8px rgba(74, 14, 35, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-elevated:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -10px rgba(74, 14, 35, 0.15);
+      border-color: rgba(212, 175, 55, 0.75);
+    }
+
+    /* Interactive Figure 4 Styling */
+    .fig4-node {
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .fig4-node:hover {
+      transform: scale(1.03);
+    }
+    .fig4-active {
+      ring: 3px solid #D4AF37;
+      box-shadow: 0 0 0 3px #D4AF37, 0 8px 20px rgba(74, 14, 35, 0.25) !important;
+      transform: scale(1.03);
+    }
+    .fig4-dimmed {
+      opacity: 0.35;
+    }
+    .fig4-line {
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9ECEF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8A2446;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6D1A36;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-burgundy-700 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-burgundy-900/95 backdrop-blur-md border-b border-gold-500/40 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-400 flex items-center justify-center text-gold-300 font-serif font-bold text-lg">
+            Rx
+          </div>
+          <div class="leading-tight">
+            <span class="block text-xs uppercase tracking-widest text-gold-300 font-semibold">Pharmacognosy</span>
+            <span class="block text-sm font-bold text-white">Group 4 Clinical 2026</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+          <a href="#monograph" class="px-3 py-2 rounded-lg hover:bg-burgundy-700/80 text-burgundy-100 hover:text-white transition">1. Rhubarb Monograph</a>
+          <a href="#figure4" class="px-3 py-2 rounded-lg hover:bg-burgundy-700/80 text-burgundy-100 hover:text-white transition">2. Figure 4 Diagram</a>
+          <a href="#pharmacology" class="px-3 py-2 rounded-lg hover:bg-burgundy-700/80 text-burgundy-100 hover:text-white transition">3. Pharmacology</a>
+          <a href="#safety" class="px-3 py-2 rounded-lg hover:bg-burgundy-700/80 text-burgundy-100 hover:text-white transition">4. Doses & Safety</a>
+          <a href="#crystals" class="px-3 py-2 rounded-lg hover:bg-burgundy-700/80 text-burgundy-100 hover:text-white transition">5. Ca-Ox Gallery</a>
+        </div>
+
+        <!-- QR Code Quick Button -->
+        <div class="flex items-center gap-2">
+          <button onclick="openQrModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-burgundy-950 font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3v4h-3v-4zm4-3h3v3h-3v-3zm0 5h3v2h-3v-2z"/>
+            </svg>
+            <span>Website QR</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-burgundy-100 hover:bg-burgundy-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-burgundy-800 space-y-1 text-sm">
+        <a href="#monograph" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-burgundy-800 text-burgundy-100">1. Overview & Rhubarb Monograph</a>
+        <a href="#figure4" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-burgundy-800 text-burgundy-100">2. Phytochemistry & Figure 4 Diagram</a>
+        <a href="#pharmacology" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-burgundy-800 text-burgundy-100">3. Pharmacological Activities</a>
+        <a href="#safety" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-burgundy-800 text-burgundy-100">4. Doses, Safety & Contraindications</a>
+        <a href="#crystals" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-burgundy-800 text-burgundy-100">5. Calcium Oxalate Crystals Gallery</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER SECTION -->
+  <header id="top" class="burgundy-hero text-white relative overflow-hidden border-b-4 border-gold-500">
+    <!-- Decorative subtle botanical geometric pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="burgundyGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <circle cx="30" cy="30" r="18" fill="none" stroke="#D4AF37" stroke-width="1"/>
+            <path d="M30 6 L34 26 L54 30 L34 34 L30 54 L26 34 L6 30 L26 26 Z" fill="none" stroke="#F3E0A6" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#burgundyGrid)"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- University Tag -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-950/60 border border-gold-400/60 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+          <span>Faculty of Pharmacy • Damanhour University • First Level</span>
+        </div>
+
+        <!-- Exact Requested Title Lines -->
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Medicinal Plants (Pharmacognosy) Project
+        </h1>
+        <p class="mt-3 font-serif text-2xl sm:text-4xl font-bold text-gold-400">
+          Calcium Oxalate Crystals Gallery
+        </p>
+        <div class="mt-4 inline-block px-6 py-2 rounded-2xl bg-gold-500 text-burgundy-950 font-extrabold text-base sm:text-xl tracking-wide shadow-lg">
+          Group 4 Clinical 2026
+        </div>
+
+        <!-- Academic Credits & Supervision Card -->
+        <div class="mt-10 bg-burgundy-950/65 backdrop-blur-md border border-gold-500/40 rounded-2xl p-5 sm:p-7 text-left shadow-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-burgundy-700/80 pb-4 md:pb-0 md:pr-6">
+              <span class="text-xs uppercase tracking-widest text-gold-400 font-bold block mb-1">Prepared By</span>
+              <p class="text-base sm:text-lg font-bold text-white">G4 Pharm D Clinical 2026</p>
+              <p class="text-sm text-burgundy-200 mt-0.5">First Level • Faculty of Pharmacy, Damanhour University</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-burgundy-800/90 border border-burgundy-600 text-xs text-burgundy-100">Rhubarb Monograph</span>
+                <span class="px-2.5 py-1 rounded-lg bg-burgundy-800/90 border border-burgundy-600 text-xs text-burgundy-100">Ca-Ox Microscopy</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-7">
+              <span class="text-xs uppercase tracking-widest text-gold-400 font-bold block mb-2">Under Supervision Of</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-burgundy-50">
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span class="font-semibold">Prof. Al Motaz Bellah Al Nagar</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span class="font-semibold">Dr. Mohamed Fayez</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Dr. Mariam Yasser</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Dr. Sara Adel</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Dr. Mira Masoud</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Dr. Aya El Rashidy</span>
+                </div>
+                <div class="flex items-center gap-2 bg-burgundy-900/60 px-3 py-1.5 rounded-lg border border-burgundy-700/50 sm:col-span-2">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Dr. Asmaa Sharaf</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: RHUBARB MONOGRAPH & CHEMICAL PROFILE           -->
+    <!-- ========================================================= -->
+    <section id="monograph" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-burgundy-200 pb-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Section 01 • Botanical & Chemical Monograph</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 mt-1">
+            Rhubarb (<em class="italic text-burgundy-700">Rheum palmatum</em> L.)
+          </h2>
+          <p class="text-burgundy-700 font-medium mt-1">"The Plant with a Double Life" — From Root to Remedy</p>
+        </div>
+        <div class="mt-3 md:mt-0 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-burgundy-700 text-white text-xs font-bold">Family: Polygonaceae</span>
+          <span class="px-3 py-1 rounded-full bg-gold-400/30 border border-gold-600 text-burgundy-900 text-xs font-bold">Laxative • Rhizome • Purgative</span>
+        </div>
+      </div>
+
+      <!-- Botanical Background & Two Faces Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        <!-- Left Botanical Card -->
+        <div class="lg:col-span-5 card-elevated rounded-2xl p-6 bg-gradient-to-br from-white to-burgundy-50/70 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-4">
+              <span>Botanical Origin & Dual Nature</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy-900 mb-3">A Plant with Two Faces</h3>
+            <p class="text-sm sm:text-base text-burgundy-900/85 leading-relaxed mb-4">
+              <strong>Rhubarb</strong> is a collective name of various perennial plants of the genus <em>Rheum</em> L. from the <strong>Polygonaceae</strong> family.
+            </p>
+            <div class="p-4 rounded-xl bg-burgundy-900 text-white border-l-4 border-gold-400 shadow-inner">
+              <p class="text-sm leading-relaxed">
+                "It heals and can harm. In <strong>small doses</strong> it cures constipation; in <strong>large doses</strong> it is toxic. Its <strong>rhizome</strong> is a drug, its <strong>leaf blade</strong> is poison, and its <strong>stalk petiole</strong> is edible. <strong>The difference? The dose.</strong>"
+              </p>
+            </div>
+          </div>
+
+          <!-- Three Plant Parts Summary -->
+          <div class="grid grid-cols-3 gap-2.5 mt-6 pt-4 border-t border-burgundy-200/70 text-center">
+            <div class="p-2.5 rounded-xl bg-burgundy-100/80 border border-burgundy-300">
+              <span class="block text-xs font-bold uppercase text-burgundy-700">Rhizome</span>
+              <span class="block text-xs font-semibold text-burgundy-950 mt-0.5">Medicinal Drug</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-red-100/80 border border-red-300">
+              <span class="block text-xs font-bold uppercase text-red-800">Leaf Blade</span>
+              <span class="block text-xs font-semibold text-red-950 mt-0.5">Toxic (Oxalic Acid)</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-100/80 border border-emerald-300">
+              <span class="block text-xs font-bold uppercase text-emerald-800">Stalk Petiole</span>
+              <span class="block text-xs font-semibold text-emerald-950 mt-0.5">Edible</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right What's Inside / Chemical Constituents Grid -->
+        <div class="lg:col-span-7 card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-2xl font-bold text-burgundy-900">What's Inside: Phytochemical Profile</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Flyer & Highlighted Literature</span>
+          </div>
+          <p class="text-sm text-burgundy-800/80 mb-5">
+            Scientists and medics isolated diverse bioactive classes from rhubarb: <strong>anthraquinones and their glycosides, anthrones and their glycosides, stilbenes, butyrophenones and chromones, tannins, and saccharides</strong>.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <!-- Hydroxyanthracene / Anthraquinones -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Hydroxyanthracene & Anthraquinones</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-burgundy-700 text-white">2–5% (≥2.2% rhein)</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Proportion ranges <strong>3–5%</strong> across species; <strong>&gt;30 anthraquinones</strong> isolated (free &amp; combination types). Main active: <strong>Sennosides A–F</strong> &amp; <strong>Rheinosides A–D</strong>, hydrolysed by colonic bacteria to active anthrone. Act in colon only (increase peristalsis, water &amp; electrolyte secretion).
+              </p>
+            </div>
+
+            <!-- Anthrones & Dianthrones -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Anthrones &amp; Dianthrones</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-burgundy-600 text-white">Purgative</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Characteristic components related to purgative activity. Include <strong>rheinosides A–D</strong>, <strong>palmidin A, B, C</strong>, <strong>rheidin A, B, C</strong>, and <strong>sennosidin A–E</strong>.
+              </p>
+            </div>
+
+            <!-- Stilbenes -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Stilbenes (31 Compounds)</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-burgundy-600 text-white">Hepatoprotective</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Important for <strong>antihyperlipidemic, antioxidant, and hepatoprotective</strong> effects. Examples: <strong>rhapontigenin</strong>, <strong>isorhapontigenin</strong>, and <strong>rhaponticin</strong>.
+              </p>
+            </div>
+
+            <!-- Tannins -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Tannins (Astringent)</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-burgundy-700 text-white">5–10%</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Active elements owing to <strong>stypticity and constipating activity</strong> (low-dose anti-diarrhoeal effect; paradoxical constipation after laxative effect). Adjust genotoxicity, oxidative stress, inflammation, and apoptosis.
+              </p>
+            </div>
+
+            <!-- Butyrophenones & Chromones -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Butyrophenones &amp; Chromones</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-burgundy-600 text-white">6 &amp; 14 Isolated</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                <strong>Lindleyin &amp; Isolindleyin</strong> possess anti-inflammatory &amp; analgesic activity. <strong>Chromones</strong> expand coronary vessels, lower blood pressure, remove cholesterol, and show antibacterial activity.
+              </p>
+            </div>
+
+            <!-- Polysaccharides & Oxalic Acid / Ca-Ox -->
+            <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-burgundy-900">Polysaccharides &amp; Oxalates</h4>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-600 text-white">Diagnostic</span>
+              </div>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                <strong>Polysaccharides:</strong> lower blood sugar, protect liver, promote intestinal epithelial proliferation, antineoplastic &amp; anti-senescence. <strong>Oxalic Acid (0.5–1.0% in leaves only):</strong> binds Ca²⁺ causing kidney stones. <strong>Ca-Ox Rosettes</strong> in rhizome parenchyma are a key diagnostic marker.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: FIGURE 4 INTERACTIVE FLOWCHART                 -->
+    <!-- ========================================================= -->
+    <section id="figure4" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-burgundy-200 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Section 02 • Phytochemical-Efficacy Mapping</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 mt-1">
+            Fig. 4: Relationship Between Ingredients and Efficacy of Rhubarb
+          </h2>
+        </div>
+        <div class="mt-3 md:mt-0 flex items-center gap-2">
+          <button onclick="resetFig4()" class="px-3.5 py-1.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-bold shadow transition cursor-pointer">
+            Reset Highlight
+          </button>
+        </div>
+      </div>
+
+      <p class="text-sm text-burgundy-800 mb-5 bg-burgundy-100/70 border border-burgundy-200 rounded-xl px-4 py-3">
+        <strong>Interactive Diagram Guide:</strong> Click or hover over any <strong>Chemical Constituent Group</strong> (middle orange boxes) or <strong>Pharmacological Efficacy</strong> (bottom green boxes) to trace the exact pathways connecting rhubarb ingredients to their biological effects.
+      </p>
+
+      <!-- Interactive Figure 4 Container (Horizontal scroll wrapper for narrow mobile screens) -->
+      <div class="card-elevated rounded-2xl p-4 sm:p-8 bg-white overflow-x-auto">
+        <div id="fig4Container" class="min-w-[920px] relative select-none">
+
+          <!-- SVG Connectors Layer -->
+          <svg id="fig4Svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 540" preserveAspectRatio="none">
+            <defs>
+              <marker id="arrowBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#3B82F6" />
+              </marker>
+              <marker id="arrowRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#DC2626" />
+              </marker>
+              <marker id="arrowBrown" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#78350F" />
+              </marker>
+              <marker id="arrowGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#4D7C0F" />
+              </marker>
+              <marker id="arrowGold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#D97706" />
+              </marker>
+              <marker id="arrowBurgundy" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#6D1A36" />
+              </marker>
+            </defs>
+
+            <!-- Level 1 to Level 2 (Rhubarb -> 6 Classes) -->
+            <line x1="500" y1="54" x2="185" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="500" y1="54" x2="385" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="500" y1="54" x2="520" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="500" y1="54" x2="655" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="500" y1="54" x2="795" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="500" y1="54" x2="925" y2="105" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+
+            <!-- Level 2 to Level 3 (Classes -> Specific Compounds) -->
+            <!-- Anthraquinones splits to Free & Combination -->
+            <line x1="185" y1="152" x2="110" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <line x1="185" y1="152" x2="255" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <!-- Anthranone -> Sennosides -->
+            <line x1="385" y1="152" x2="385" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <!-- Stilbenes -> Rhapontigenin -->
+            <line x1="520" y1="152" x2="520" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <!-- Tannins -> Catechin -->
+            <line x1="655" y1="152" x2="655" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+            <!-- Butyrophenones -> Lindleyin -->
+            <line x1="795" y1="152" x2="795" y2="195" stroke="#6D1A36" stroke-width="1.8" marker-end="url(#arrowBurgundy)" />
+
+            <!-- Level 3 to Level 4 (Compounds -> 9 Efficacy Targets) -->
+            <!-- 1. Free anthraquinones (x=110, y=322) -> Antibacterial(58), Anti-inflam(165), Antitumor(275), Hepatoprotective(385), Renoprotective(495), Immunoregulatory(725), Scavenging(835) -->
+            <line data-from="free_aq" data-to="antibacterial" class="fig4-line" x1="110" y1="322" x2="58" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="anti_inflam" class="fig4-line" x1="110" y1="322" x2="155" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="antitumor" class="fig4-line" x1="110" y1="322" x2="265" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="hepatoprotective" class="fig4-line" x1="110" y1="322" x2="375" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="renoprotective" class="fig4-line" x1="110" y1="322" x2="485" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="immunoregulatory" class="fig4-line" x1="110" y1="322" x2="715" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+            <line data-from="free_aq" data-to="scavenging" class="fig4-line" x1="110" y1="322" x2="825" y2="432" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowBlue)" />
+
+            <!-- 2. Combination anthraquinones (x=255, y=322) -> Purgative(940) -->
+            <line data-from="comb_aq" data-to="purgative" class="fig4-line" x1="255" y1="322" x2="935" y2="432" stroke="#D97706" stroke-width="2" marker-end="url(#arrowGold)" />
+
+            <!-- 3. Anthranone / Sennosides (x=385, y=322) -> Purgative(940) -->
+            <line data-from="anthranone" data-to="purgative" class="fig4-line" x1="385" y1="322" x2="942" y2="432" stroke="#4D7C0F" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+            <!-- 4. Stilbenes (x=520, y=322) -> Antibacterial(58), Anti-inflam(165), Antitumor(275), Cardiovascular(605), Scavenging(835) -->
+            <line data-from="stilbenes" data-to="antibacterial" class="fig4-line" x1="520" y1="322" x2="68" y2="432" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)" />
+            <line data-from="stilbenes" data-to="anti_inflam" class="fig4-line" x1="520" y1="322" x2="170" y2="432" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)" />
+            <line data-from="stilbenes" data-to="antitumor" class="fig4-line" x1="520" y1="322" x2="280" y2="432" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)" />
+            <line data-from="stilbenes" data-to="cardiovascular" class="fig4-line" x1="520" y1="322" x2="605" y2="432" stroke="#DC2626" stroke-width="2" marker-end="url(#arrowRed)" />
+            <line data-from="stilbenes" data-to="scavenging" class="fig4-line" x1="520" y1="322" x2="835" y2="432" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)" />
+
+            <!-- 5. Tannins (x=655, y=322) -> Antibacterial(58), Immunoregulatory(725), Scavenging(835) -->
+            <line data-from="tannins" data-to="antibacterial" class="fig4-line" x1="655" y1="322" x2="75" y2="432" stroke="#78350F" stroke-width="1.8" marker-end="url(#arrowBrown)" />
+            <line data-from="tannins" data-to="immunoregulatory" class="fig4-line" x1="655" y1="322" x2="725" y2="432" stroke="#78350F" stroke-width="1.8" marker-end="url(#arrowBrown)" />
+            <line data-from="tannins" data-to="scavenging" class="fig4-line" x1="655" y1="322" x2="845" y2="432" stroke="#78350F" stroke-width="1.8" marker-end="url(#arrowBrown)" />
+
+            <!-- 6. Butyrophenones (x=795, y=322) -> Anti-inflam(165) -->
+            <line data-from="butyrophenones" data-to="anti_inflam" class="fig4-line" x1="795" y1="322" x2="180" y2="432" stroke="#CA8A04" stroke-width="2" marker-end="url(#arrowGold)" />
+          </svg>
+
+          <!-- HTML Overlay Nodes aligned cleanly with SVG coordinates (Height: 540px) -->
+          <div class="relative z-10 h-[540px]">
+            <!-- Row 1: Top Node (Rhubarb) -->
+            <div class="flex justify-center pt-1">
+              <div onclick="resetFig4()" class="px-12 py-2.5 rounded-full bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-burgundy-800 text-white font-serif font-bold text-lg border-2 border-gold-400 shadow-md cursor-pointer">
+                Rhubarb
+              </div>
+            </div>
+
+            <!-- Row 2: 6 Main Chemical Classes (y ~ 105px) -->
+            <div class="grid grid-cols-12 gap-2 mt-11 px-2 text-center text-xs font-bold">
+              <div class="col-span-3 flex justify-center">
+                <div class="w-40 py-2.5 rounded-xl bg-burgundy-100 border-2 border-burgundy-700 text-burgundy-950 shadow-sm">
+                  Anthraquinones
+                </div>
+              </div>
+              <div class="col-span-2 flex justify-center">
+                <div class="w-32 py-2.5 rounded-xl bg-burgundy-100 border-2 border-burgundy-700 text-burgundy-950 shadow-sm">
+                  Anthranone
+                </div>
+              </div>
+              <div class="col-span-2 flex justify-center">
+                <div class="w-28 py-2.5 rounded-xl bg-burgundy-100 border-2 border-burgundy-700 text-burgundy-950 shadow-sm">
+                  Stilbenes
+                </div>
+              </div>
+              <div class="col-span-2 flex justify-center">
+                <div class="w-28 py-2.5 rounded-xl bg-burgundy-100 border-2 border-burgundy-700 text-burgundy-950 shadow-sm">
+                  Tannins
+                </div>
+              </div>
+              <div class="col-span-2 flex justify-center">
+                <div class="w-36 py-2.5 rounded-xl bg-burgundy-100 border-2 border-burgundy-700 text-burgundy-950 shadow-sm">
+                  Butyrophenones
+                </div>
+              </div>
+              <div class="col-span-1 flex justify-center">
+                <div class="w-20 py-2.5 rounded-xl bg-stone-200 border-2 border-stone-500 text-stone-800 shadow-sm">
+                  Others
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: Specific Active Compounds (y ~ 195px to 322px) -->
+            <div class="grid grid-cols-12 gap-2 mt-11 px-2 text-center text-xs">
+              <!-- Free anthraquinones -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="free_aq" onclick="highlightCompound('free_aq')" class="fig4-node w-full h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900 mb-1">Free anthraquinones</span>
+                  <span class="text-[11px] leading-tight text-burgundy-800">(rhein, emodin, aloe-emodin, chrysophanol)</span>
+                </div>
+              </div>
+              <!-- Combination anthraquinones -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="comb_aq" onclick="highlightCompound('comb_aq')" class="fig4-node w-full h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900">Combination anthraquinones</span>
+                </div>
+              </div>
+              <!-- Sennosides, Rheinosides -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="anthranone" onclick="highlightCompound('anthranone')" class="fig4-node w-full h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900">Sennosides,<br/>Rheinosides</span>
+                </div>
+              </div>
+              <!-- Stilbenes -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="stilbenes" onclick="highlightCompound('stilbenes')" class="fig4-node w-full h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900 leading-snug">Rhapontigenin,<br/>Isorhapontigenin,<br/>Rhaponticin</span>
+                </div>
+              </div>
+              <!-- Tannins -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="tannins" onclick="highlightCompound('tannins')" class="fig4-node w-full h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900">Catechin,<br/>Epicatechin</span>
+                </div>
+              </div>
+              <!-- Butyrophenones -->
+              <div class="col-span-2 flex justify-center">
+                <div data-node="butyrophenones" onclick="highlightCompound('butyrophenones')" class="fig4-node w-36 h-32 p-2.5 rounded-xl bg-amber-50 border-2 border-burgundy-600 text-burgundy-950 flex flex-col justify-center shadow">
+                  <span class="font-bold text-burgundy-900">Lindleyin,<br/>Isolindleyin</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4: 9 Pharmacological Efficacy Boxes (y ~ 435px) -->
+            <div class="grid grid-cols-9 gap-2 mt-28 px-1 text-center text-[11px] font-bold">
+              <div data-target="antibacterial" onclick="highlightTarget('antibacterial')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Antibacterial
+              </div>
+              <div data-target="anti_inflam" onclick="highlightTarget('anti_inflam')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Anti-inflammatory
+              </div>
+              <div data-target="antitumor" onclick="highlightTarget('antitumor')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Antitumor
+              </div>
+              <div data-target="hepatoprotective" onclick="highlightTarget('hepatoprotective')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Hepatoprotective
+              </div>
+              <div data-target="renoprotective" onclick="highlightTarget('renoprotective')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Renoprotective
+              </div>
+              <div data-target="cardiovascular" onclick="highlightTarget('cardiovascular')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Cardiovascular protection
+              </div>
+              <div data-target="immunoregulatory" onclick="highlightTarget('immunoregulatory')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Immunoregulatory
+              </div>
+              <div data-target="scavenging" onclick="highlightTarget('scavenging')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Scavenging free radicals
+              </div>
+              <div data-target="purgative" onclick="highlightTarget('purgative')" class="fig4-node h-16 px-1.5 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 flex items-center justify-center shadow-sm">
+                Purgative
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend & Interactive Status Bar -->
+        <div id="fig4Status" class="mt-4 pt-4 border-t border-burgundy-100 flex flex-wrap items-center justify-between gap-3 text-xs text-burgundy-800">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-blue-600 inline-block"></span> Free Anthraquinones</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-amber-600 inline-block"></span> Combination AQ / Butyrophenones</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-lime-700 inline-block"></span> Anthranone</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-red-600 inline-block"></span> Stilbenes</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 bg-amber-900 inline-block"></span> Tannins</span>
+          </div>
+          <span id="fig4SelectionLabel" class="font-bold text-burgundy-700">Showing all ingredient-efficacy relationships</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: HIGHLIGHTED PHARMACOLOGICAL ACTIVITIES         -->
+    <!-- ========================================================= -->
+    <section id="pharmacology" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-burgundy-200 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Section 03 • Highlighted Clinical Literature</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 mt-1">
+            Pharmacological Activities &amp; Therapeutic Insights
+          </h2>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="mt-4 md:mt-0 relative w-full md:w-72">
+          <input
+            type="text"
+            id="pharmaSearch"
+            oninput="filterPharmaCards()"
+            placeholder="Filter activity (e.g. kidney, liver, cancer)..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl border border-burgundy-300 bg-white text-sm text-burgundy-950 focus:outline-none focus:ring-2 focus:ring-burgundy-700"
+          />
+          <svg class="w-4 h-4 text-burgundy-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Highlighted Cards Grid -->
+      <div id="pharmaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1: Synergistic Action -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-gold-500">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold mb-2">Multi-Target Mechanism</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Synergistic Action</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Rhubarb contains several different active ingredients. Each active ingredient often has different pharmacological activities, acting on multiple targets with a <strong>synergistic effect among these components</strong>.
+          </p>
+        </div>
+
+        <!-- Card 2: Purgative -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Digestive System</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Purgative Activity</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Used as a <strong>first-choice herb for constipation</strong> in clinical practice for thousands of years. <strong>Combination anthraquinones</strong> (including sennosides, rheinosides, and anthraquinone aglycones) are the main bioactive constituents of the laxative effect.
+          </p>
+        </div>
+
+        <!-- Card 3: Hepatoprotective -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Liver Protection</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Hepatoprotective</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Rhubarb and its <strong>free anthraquinones</strong> are extensively investigated for therapeutic roles in <strong>hepatic encephalopathy</strong>, <strong>liver fibrosis</strong>, and <strong>intrahepatic cholestasis</strong>.
+          </p>
+        </div>
+
+        <!-- Card 4: Cardiovascular -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Cardiovascular System</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Blood Circulation &amp; Hemostasis</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Improves hemorheology and stops bleeding without leaving congestion. <strong>Charred rhubarb</strong> significantly improves plasma viscosity, hematocrit, fibrinogen (FIB), PT, APTT, and TT.
+          </p>
+        </div>
+
+        <!-- Card 5: Hypolipidemic -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Lipid Metabolism</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Hypolipidemic Effect</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Prevents and treats high blood lipids by reducing <strong>TC, LDL, and TG</strong> levels caused by a high-fat diet. <strong>Rhubarb polysaccharide</strong> reduces blood lipids in diabetic atherosclerosis.
+          </p>
+        </div>
+
+        <!-- Card 6: Urinary System -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Urinary System</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Kidney Protection</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Combines anti-bacterial, anti-inflammatory, immune-enhancing, diuretic, and metabolic-regulating actions; protects damaged kidney tissue and promotes protein synthesis. Used clinically for <strong>chronic functional failure</strong> and <strong>diabetic nephropathy</strong>.
+          </p>
+        </div>
+
+        <!-- Card 7: Nervous System -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Central Nervous System</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Nervous System (Antipyretic)</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Rhubarb exerts a notable <strong>antipyretic effect</strong> by acting directly on the central nervous system to help down-regulate elevated body temperature.
+          </p>
+        </div>
+
+        <!-- Card 8: Respiratory System -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Respiratory System</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">ARDS Clinical Management</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Rhubarb is utilized clinically as part of integrative protocols to treat <strong>acute respiratory distress syndrome (ARDS)</strong> and improve respiratory mechanics.
+          </p>
+        </div>
+
+        <!-- Card 9: Antitumor & Anti-inflammatory -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Oncology &amp; Inflammation</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Antitumor &amp; Anti-inflammatory</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Anthraquinones of rhubarb <strong>inhibit the growth and proliferation of various cancer cells</strong>, while also providing heat-clearing, detoxifying, and anti-inflammatory effects.
+          </p>
+        </div>
+
+        <!-- Card 10: Anti-bacterial -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Antimicrobial</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Anti-bacterial Activity</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Anthraquinone derivatives of rhubarb exhibit <strong>remarkable antibacterial activity</strong> against several experimental bacterial strains <em>in vitro</em>.
+          </p>
+        </div>
+
+        <!-- Card 11: Anti-fibrosis -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-burgundy-700">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-2">Tissue Remodeling</span>
+          <h3 class="font-serif text-xl font-bold text-burgundy-900 mb-2">Anti-fibrosis Protection</h3>
+          <p class="text-sm text-burgundy-800/90 leading-relaxed">
+            Active components—principally <strong>emodin and rhein</strong>—ameliorate multi-organ fibrosis including <strong>renal, liver, lung, pancreas, and cardiovascular</strong> systems.
+          </p>
+        </div>
+
+        <!-- Card 12: Long-Term Caution -->
+        <div class="pharma-card card-elevated rounded-2xl p-5 border-t-4 border-t-red-600 bg-red-50/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-red-100 text-red-900 text-xs font-bold mb-2">Clinical Precaution</span>
+          <h3 class="font-serif text-xl font-bold text-red-950 mb-2">Not for Long-Term Use</h3>
+          <p class="text-sm text-red-950/90 leading-relaxed">
+            Despite extensive clinical applications, <strong>rhubarb is not suitable for long-term use</strong> in order to avoid producing toxic and adverse side effects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: PREVENTION, SAFE DOSES & CONTRAINDICATIONS     -->
+    <!-- ========================================================= -->
+    <section id="safety" class="scroll-mt-24">
+      <div class="border-b-2 border-burgundy-200 pb-4 mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Section 04 • Clinical Pharmacy Guidelines</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 mt-1">
+          Prevention, Correct Doses &amp; Contraindications
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Safe Doses -->
+        <div class="card-elevated rounded-2xl p-6 bg-white border-l-4 border-l-emerald-600">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">✓</div>
+            <h3 class="font-serif text-xl font-bold text-burgundy-900">Safe Doses &amp; Duration</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-burgundy-900/90">
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <strong class="block text-emerald-950">Decoction Tea:</strong>
+              1–2 g dried rhizome per day (max 0.5–1.5 g WHO guideline).
+            </li>
+            <li class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <strong class="block text-emerald-950">Standardized Preparations:</strong>
+              Equivalent to <strong>20–30 mg</strong> hydroxyanthracene derivatives per day.
+            </li>
+            <li class="p-3 rounded-xl bg-amber-50 border border-amber-300">
+              <strong class="block text-amber-950">Maximum &amp; Duration:</strong>
+              Do not exceed <strong>30 mg/day</strong>. Maximum duration <strong>1–2 weeks</strong>; use only <strong>2–3 times per week</strong>, never daily long-term.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contraindications -->
+        <div class="card-elevated rounded-2xl p-6 bg-white border-l-4 border-l-red-600">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-red-100 text-red-800 flex items-center justify-center font-bold text-lg">✕</div>
+            <h3 class="font-serif text-xl font-bold text-burgundy-900">Contraindicated In</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm text-burgundy-900">
+            <li class="flex items-center gap-3 p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+              <span><strong>Children under 12 years</strong></span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+              <span><strong>Pregnancy and Breastfeeding</strong></span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+              <span><strong>Bowel obstruction</strong></span>
+            </li>
+            <li class="flex items-center gap-3 p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+              <span><strong>Ulcerative colitis &amp; Crohn's disease</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Warning Signs & Take-home Message -->
+        <div class="card-elevated rounded-2xl p-6 bg-burgundy-900 text-white border border-gold-500/50 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gold-500 text-burgundy-950 flex items-center justify-center font-extrabold text-lg">!</div>
+              <h3 class="font-serif text-xl font-bold text-gold-300">Warning Signs &amp; Care</h3>
+            </div>
+            <div class="space-y-2 text-sm text-burgundy-100 mb-5">
+              <p>• <strong>Overdose Symptoms:</strong> Nausea, Vomiting, Abdominal Pain.</p>
+              <p>• <strong>Hydration:</strong> Always drink plenty of water during use.</p>
+              <p>• <strong>Storage:</strong> Keep strictly away from children.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gold-500/15 border border-gold-400 text-gold-200 text-sm italic leading-relaxed">
+            "Remember: Rhubarb is safe when used correctly, but it is not a daily solution. Respect the dose, respect the plant."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: CALCIUM OXALATE CRYSTALS GALLERY (POSTER)      -->
+    <!-- ========================================================= -->
+    <section id="crystals" class="scroll-mt-24">
+      <div class="border-b-2 border-burgundy-200 pb-4 mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Section 05 • Microscopic Pharmacognosy Poster</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-900 mt-1">
+          Calcium Oxalate Crystals Gallery
+        </h2>
+        <p class="text-burgundy-700 mt-1">Diagnostic Cellular Inclusions, Botanical Examples &amp; Pharmacognostic Significance</p>
+      </div>
+
+      <!-- Top Poster Intro: Scientific Term + Diagram + 4 Importance Points -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        <!-- Scientific Term & Plant Cell Inclusion Diagram -->
+        <div class="lg:col-span-5 card-elevated rounded-2xl p-6 bg-white flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-burgundy-100 text-burgundy-800 text-xs font-bold mb-3">Scientific Definition</span>
+            <h3 class="font-serif text-2xl font-bold text-burgundy-900 mb-2">Scientific Term of Ca-Ox</h3>
+            <p class="text-sm text-burgundy-900/85 leading-relaxed mb-4">
+              <strong>Calcium oxalate (Ca-Ox)</strong> crystals are formed inside plant cells as crystalline <strong>by-products of primary and secondary metabolites</strong>, stored within the central vacuole or specialized idioblast cells.
+            </p>
+          </div>
+
+          <!-- Annotated SVG Plant Cell showing Vacuole, Raphide Bundles, Styloid, and Druse -->
+          <div class="rounded-xl border border-burgundy-200 bg-burgundy-50/60 p-3">
+            <svg viewBox="0 0 360 190" class="w-full h-auto rounded-lg">
+              <!-- Outer Cell Wall -->
+              <rect x="20" y="15" width="320" height="160" rx="22" fill="#E7E5E4" stroke="#57534E" stroke-width="5"/>
+              <!-- Cytoplasm -->
+              <rect x="30" y="25" width="300" height="140" rx="16" fill="#D6D3D1" stroke="#78716C" stroke-width="2"/>
+              <!-- Central Vacuole -->
+              <ellipse cx="180" cy="95" rx="72" ry="52" fill="#A8A29E" stroke="#57534E" stroke-width="2"/>
+              <!-- Raphide bundle (Left) -->
+              <g transform="translate(55,62) rotate(-18)">
+                <rect x="0" y="0" width="36" height="58" rx="6" fill="#F5F5F4" stroke="#44403C" stroke-width="1.5"/>
+                <line x1="8" y1="5" x2="8" y2="53" stroke="#292524" stroke-width="1.3"/>
+                <line x1="13" y1="4" x2="13" y2="54" stroke="#292524" stroke-width="1.3"/>
+                <line x1="18" y1="3" x2="18" y2="55" stroke="#292524" stroke-width="1.5"/>
+                <line x1="23" y1="4" x2="23" y2="54" stroke="#292524" stroke-width="1.3"/>
+                <line x1="28" y1="5" x2="28" y2="53" stroke="#292524" stroke-width="1.3"/>
+              </g>
+              <!-- Druse / Cluster (Bottom Left) -->
+              <g transform="translate(105,132)">
+                <polygon points="0,-18 5,-6 17,-10 9,0 18,10 5,7 0,18 -5,7 -18,10 -9,0 -17,-10 -5,-6" fill="#FAFAF9" stroke="#292524" stroke-width="1.5"/>
+              </g>
+              <!-- Styloid (Right) -->
+              <g transform="translate(225,65) rotate(35)">
+                <polygon points="0,6 10,0 56,0 66,6 56,12 10,12" fill="#FAFAF9" stroke="#292524" stroke-width="1.5"/>
+                <polygon points="8,16 18,11 52,11 60,16 52,21 18,21" fill="#E7E5E4" stroke="#292524" stroke-width="1.3"/>
+              </g>
+              <!-- Labels -->
+              <text x="180" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#1C1917">Vacuole</text>
+              <text x="42" y="46" font-size="10" font-weight="bold" fill="#6D1A36">Raphide bundles</text>
+              <text x="58" y="158" font-size="10" font-weight="bold" fill="#6D1A36">Druse</text>
+              <text x="275" y="128" font-size="10" font-weight="bold" fill="#6D1A36">Styloid</text>
+            </svg>
+            <p class="text-[11px] text-center text-burgundy-700 font-medium mt-1">Cellular localization of Calcium Oxalate forms inside plant idioblasts &amp; vacuoles</p>
+          </div>
+        </div>
+
+        <!-- Importance of Ca-Ox -->
+        <div class="lg:col-span-7 card-elevated rounded-2xl p-6 bg-white">
+          <span class="inline-block px-3 py-1 rounded-lg bg-gold-400/30 border border-gold-500 text-burgundy-900 text-xs font-bold mb-3">Pharmacognostic Value</span>
+          <h3 class="font-serif text-2xl font-bold text-burgundy-900 mb-4">Importance of Calcium Oxalate (Ca-Ox)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="w-8 h-8 rounded-lg bg-burgundy-700 text-white font-bold flex items-center justify-center mb-2.5">1</div>
+              <h4 class="font-bold text-burgundy-950 text-sm mb-1">Drug Authentication</h4>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Assists the pharmacist in <strong>authenticating the medicinal plant</strong> and preventing adulteration or misidentification.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="w-8 h-8 rounded-lg bg-burgundy-700 text-white font-bold flex items-center justify-center mb-2.5">2</div>
+              <h4 class="font-bold text-burgundy-950 text-sm mb-1">Detoxification in Plant Cells</h4>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Prevents toxicity in plant cells by <strong>decreasing the concentration of accumulated oxalic acid</strong> and excess calcium ions.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="w-8 h-8 rounded-lg bg-burgundy-700 text-white font-bold flex items-center justify-center mb-2.5">3</div>
+              <h4 class="font-bold text-burgundy-950 text-sm mb-1">Species-Specific Diagnostic Marker</h4>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Considered a <strong>special diagnostic characteristic</strong> for each plant species under microscopic examination.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-burgundy-50 border border-burgundy-200">
+              <div class="w-8 h-8 rounded-lg bg-burgundy-700 text-white font-bold flex items-center justify-center mb-2.5">4</div>
+              <h4 class="font-bold text-burgundy-950 text-sm mb-1">Natural Defense Mechanism</h4>
+              <p class="text-xs text-burgundy-800 leading-relaxed">
+                Protects the plant from <strong>herbivores and insects</strong> that attack or attempt to chew the plant tissues.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 FORMS OF CALCIUM OXALATE CRYSTALS GALLERY -->
+      <div class="mb-6 flex items-center justify-between">
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy-900">
+          Forms of Calcium Oxalate Crystals (Microscopy &amp; Botanical Examples)
+        </h3>
+        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-burgundy-800 text-gold-300 text-xs font-bold">4 Major Crystal Forms</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- ======================================================= -->
+        <!-- CRYSTAL 1: RAPHIDES                                     -->
+        <!-- ======================================================= -->
+        <article class="card-elevated rounded-3xl overflow-hidden bg-white flex flex-col">
+          <div class="bg-burgundy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Form 01 • Needle Bundles</span>
+              <h4 class="font-serif text-2xl font-bold">1. RAPHIDES</h4>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-burgundy-700 border border-gold-400/50 text-xs font-semibold">Monohydrate Needles</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <!-- Description -->
+            <p class="text-sm text-burgundy-900/90 leading-relaxed">
+              Microscopic, <strong>needle-shaped crystals</strong> mostly made of Ca-Ox monohydrate, stored inside specialized plant cells called <strong>idioblasts</strong>. The needles are grouped in bundles and work as a defense mechanism against animals that eat the plant because they are <strong>stinging and irritating</strong> if eaten.
+            </p>
+
+            <!-- Dual Visual Grid: Microscopy + Botanical Plant Example -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Microscopy View -->
+              <div class="rounded-2xl border border-burgundy-200 bg-burgundy-50/50 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy-700 mb-2 text-center">Microscopic Appearance</span>
+                <div class="rounded-xl overflow-hidden bg-stone-200 border border-stone-300 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <defs>
+                      <radialGradient id="microBg1" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#F5F5F4"/>
+                        <stop offset="80%" stop-color="#D6D3D1"/>
+                        <stop offset="100%" stop-color="#78716C"/>
+                      </radialGradient>
+                    </defs>
+                    <circle cx="110" cy="110" r="102" fill="url(#microBg1)" stroke="#292524" stroke-width="6"/>
+                    <!-- Parenchyma mesh -->
+                    <ellipse cx="75" cy="85" rx="34" ry="44" fill="#E7E5E4" stroke="#78716C" stroke-width="2" transform="rotate(-15 75 85)"/>
+                    <ellipse cx="148" cy="115" rx="34" ry="48" fill="#E7E5E4" stroke="#78716C" stroke-width="2" transform="rotate(12 148 115)"/>
+                    <ellipse cx="95" cy="158" rx="36" ry="26" fill="#E7E5E4" stroke="#78716C" stroke-width="2"/>
+                    <!-- Idioblast 1 with dense brown-amber raphide needle bundle -->
+                    <g transform="translate(56,55) rotate(-15)">
+                      <rect x="0" y="0" width="32" height="58" rx="8" fill="#D97706" fill-opacity="0.28" stroke="#92400E" stroke-width="1.5"/>
+                      <g stroke="#451A03" stroke-width="1.2">
+                        <line x1="6" y1="4" x2="6" y2="54"/><line x1="9" y1="3" x2="9" y2="55"/>
+                        <line x1="12" y1="2" x2="12" y2="56"/><line x1="15" y1="2" x2="15" y2="56"/>
+                        <line x1="18" y1="2" x2="18" y2="56"/><line x1="21" y1="3" x2="21" y2="55"/>
+                        <line x1="24" y1="4" x2="24" y2="54"/><line x1="27" y1="5" x2="27" y2="53"/>
+                      </g>
+                    </g>
+                    <!-- Idioblast 2 with dense raphide bundle -->
+                    <g transform="translate(135,84) rotate(12)">
+                      <rect x="0" y="0" width="32" height="62" rx="8" fill="#D97706" fill-opacity="0.28" stroke="#92400E" stroke-width="1.5"/>
+                      <g stroke="#451A03" stroke-width="1.2">
+                        <line x1="6" y1="4" x2="6" y2="58"/><line x1="9" y1="3" x2="9" y2="59"/>
+                        <line x1="12" y1="2" x2="12" y2="60"/><line x1="15" y1="2" x2="15" y2="60"/>
+                        <line x1="18" y1="2" x2="18" y2="60"/><line x1="21" y1="3" x2="21" y2="59"/>
+                        <line x1="24" y1="4" x2="24" y2="58"/><line x1="27" y1="5" x2="27" y2="57"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-center text-burgundy-800 mt-2 font-medium">Needle bundles in idioblasts</span>
+              </div>
+
+              <!-- Botanical Example: Colocasia & Squill -->
+              <div class="rounded-2xl border border-burgundy-200 bg-emerald-50/40 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 mb-2 text-center">Botanical Examples</span>
+                <div class="rounded-xl overflow-hidden bg-gradient-to-b from-sky-100 to-emerald-100 border border-emerald-200 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <!-- Left: Colocasia (Elephant Ear leaves) -->
+                    <path d="M55 210 Q55 150 45 110" stroke="#15803D" stroke-width="5" fill="none"/>
+                    <path d="M70 210 Q75 160 85 130" stroke="#166534" stroke-width="4" fill="none"/>
+                    <!-- Heart-shaped Colocasia Leaf 1 -->
+                    <path d="M45 75 C18 70, 10 115, 45 145 C80 115, 72 70, 45 75 Z" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+                    <path d="M45 80 L45 140 M45 98 L28 110 M45 112 L62 122" stroke="#86EFAC" stroke-width="1.5"/>
+                    <!-- Heart-shaped Colocasia Leaf 2 -->
+                    <path d="M85 100 C62 96, 56 135, 85 160 C114 135, 108 96, 85 100 Z" fill="#22C55E" stroke="#14532D" stroke-width="2"/>
+                    <path d="M85 104 L85 155" stroke="#BBF7D0" stroke-width="1.5"/>
+
+                    <!-- Divider -->
+                    <line x1="118" y1="15" x2="118" y2="205" stroke="#A7F3D0" stroke-width="2" stroke-dasharray="4 4"/>
+
+                    <!-- Right: Squill (Drimia maritima flowering spike) -->
+                    <line x1="168" y1="210" x2="168" y2="35" stroke="#4D7C0F" stroke-width="4"/>
+                    <!-- Star-like white flowers along spike -->
+                    <g fill="#FFFFFF" stroke="#65A30D" stroke-width="1.2">
+                      <circle cx="168" cy="42" r="7"/><circle cx="155" cy="62" r="8"/><circle cx="181" cy="68" r="8"/>
+                      <circle cx="153" cy="90" r="9"/><circle cx="183" cy="96" r="9"/><circle cx="155" cy="120" r="9"/>
+                      <circle cx="181" cy="126" r="9"/><circle cx="157" cy="150" r="8"/><circle cx="179" cy="155" r="8"/>
+                    </g>
+                    <g fill="#EAB308">
+                      <circle cx="168" cy="42" r="2"/><circle cx="155" cy="62" r="2.2"/><circle cx="181" cy="68" r="2.2"/>
+                      <circle cx="153" cy="90" r="2.5"/><circle cx="183" cy="96" r="2.5"/><circle cx="155" cy="120" r="2.5"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs text-center font-bold text-burgundy-950 mt-2">
+                  Colocasia plant &amp; Squill (<em class="italic font-semibold">Drimia maritima</em>)
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ======================================================= -->
+        <!-- CRYSTAL 2: STYLOIDS                                     -->
+        <!-- ======================================================= -->
+        <article class="card-elevated rounded-3xl overflow-hidden bg-white flex flex-col">
+          <div class="bg-burgundy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Form 02 • Elongated Prisms</span>
+              <h4 class="font-serif text-2xl font-bold">2. STYLOIDS</h4>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-burgundy-700 border border-gold-400/50 text-xs font-semibold">Sharp Polyhedral</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <!-- Description -->
+            <p class="text-sm text-burgundy-900/90 leading-relaxed">
+              Single <strong>elongated or polyhedral crystals</strong> of Ca-Ox formed inside specialized plant cells (<strong>idioblasts</strong>). Acts as a strong defensive deterrent against rodents thanks to its <strong>sharp pointed edges</strong>.
+            </p>
+
+            <!-- Dual Visual Grid: Microscopy + Botanical Plant Example -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Microscopy View -->
+              <div class="rounded-2xl border border-burgundy-200 bg-burgundy-50/50 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy-700 mb-2 text-center">Microscopic Appearance</span>
+                <div class="rounded-xl overflow-hidden bg-purple-100 border border-purple-200 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <rect width="220" height="220" fill="#F3E8FF"/>
+                    <!-- Stained background tissue -->
+                    <circle cx="65" cy="70" r="45" fill="#D8B4FE" opacity="0.45"/>
+                    <circle cx="155" cy="145" r="55" fill="#C084FC" opacity="0.35"/>
+                    <circle cx="145" cy="60" r="35" fill="#86EFAC" opacity="0.35"/>
+                    <!-- Elongated sharp-ended Styloid crystals -->
+                    <g fill="#FFFFFF" stroke="#3B0764" stroke-width="1.6">
+                      <polygon points="45,45 55,40 105,65 112,74 102,79 52,54"/>
+                      <polygon points="120,40 130,36 175,65 180,74 170,78 125,49"/>
+                      <polygon points="60,115 72,110 128,132 135,142 123,147 67,125"/>
+                      <polygon points="105,160 116,154 168,175 174,185 163,190 111,169"/>
+                      <polygon points="35,155 46,150 86,178 90,187 79,192 39,164"/>
+                      <polygon points="135,98 145,94 188,112 193,121 183,125 140,107"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-center text-burgundy-800 mt-2 font-medium">Single elongated sharp crystals</span>
+              </div>
+
+              <!-- Botanical Example: Black Pepper (Piper nigrum) -->
+              <div class="rounded-2xl border border-burgundy-200 bg-emerald-50/40 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 mb-2 text-center">Botanical Example</span>
+                <div class="rounded-xl overflow-hidden bg-gradient-to-b from-emerald-100 to-green-200 border border-emerald-200 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <!-- Pepper Vine Leaves -->
+                    <path d="M55 45 C25 55, 20 105, 65 125 C95 100, 85 50, 55 45 Z" fill="#15803D" stroke="#052E16" stroke-width="2"/>
+                    <path d="M165 65 C195 75, 200 125, 155 145 C125 120, 135 70, 165 65 Z" fill="#166534" stroke="#052E16" stroke-width="2"/>
+                    <path d="M65 135 C35 145, 35 190, 75 205 C100 185, 95 145, 65 135 Z" fill="#16A34A" stroke="#052E16" stroke-width="2"/>
+                    <!-- Hanging Peppercorn Spike -->
+                    <path d="M110 25 Q106 115 114 198" stroke="#4D7C0F" stroke-width="4" fill="none"/>
+                    <!-- Red/Orange Ripe Peppercorns -->
+                    <g stroke="#7F1D1D" stroke-width="1.2">
+                      <circle cx="103" cy="45" r="7" fill="#EF4444"/><circle cx="117" cy="52" r="7" fill="#DC2626"/>
+                      <circle cx="102" cy="65" r="7.5" fill="#F97316"/><circle cx="117" cy="73" r="7.5" fill="#EF4444"/>
+                      <circle cx="103" cy="86" r="7.5" fill="#DC2626"/><circle cx="118" cy="95" r="7.5" fill="#EF4444"/>
+                      <circle cx="104" cy="108" r="7.5" fill="#F97316"/><circle cx="118" cy="117" r="7.5" fill="#DC2626"/>
+                      <circle cx="105" cy="130" r="7" fill="#EF4444"/><circle cx="119" cy="139" r="7" fill="#DC2626"/>
+                      <circle cx="107" cy="152" r="7" fill="#F97316"/><circle cx="120" cy="161" r="6.5" fill="#EF4444"/>
+                      <circle cx="110" cy="174" r="6.5" fill="#DC2626"/><circle cx="116" cy="186" r="6" fill="#EF4444"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs text-center font-bold text-burgundy-950 mt-2">
+                  Black pepper (<em class="italic font-semibold">Piper nigrum</em>)
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ======================================================= -->
+        <!-- CRYSTAL 3: CLUSTERS (DRUSES)                            -->
+        <!-- ======================================================= -->
+        <article class="card-elevated rounded-3xl overflow-hidden bg-white flex flex-col">
+          <div class="bg-burgundy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Form 03 • Star-Shaped Aggregates</span>
+              <h4 class="font-serif text-2xl font-bold">3. CLUSTERS (Druses)</h4>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-burgundy-700 border border-gold-400/50 text-xs font-semibold">3D Multi-Plane</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <!-- Description -->
+            <p class="text-sm text-burgundy-900/90 leading-relaxed">
+              <strong>Star-shaped aggregates</strong> of small calcium oxalate crystals that radiate from <strong>one point in different directions and planes</strong>. Classic diagnostic inclusion in Rhubarb species.
+            </p>
+
+            <!-- Dual Visual Grid: Microscopy + Botanical Plant Example -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Microscopy View -->
+              <div class="rounded-2xl border border-burgundy-200 bg-burgundy-50/50 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy-700 mb-2 text-center">Microscopic Appearance</span>
+                <div class="rounded-xl overflow-hidden bg-stone-200 border border-stone-300 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <rect width="220" height="220" fill="#E7E5E4"/>
+                    <!-- Parenchyma Cell Walls -->
+                    <path d="M0 60 L90 40 L160 80 L220 65 M90 40 L105 130 L35 170 M105 130 L175 165 L220 150" stroke="#A8A29E" stroke-width="3" fill="none"/>
+                    <!-- Spiky Star-shaped Cluster Crystals -->
+                    <g transform="translate(155,55)">
+                      <polygon points="0,-24 6,-8 22,-14 10,0 22,14 6,8 0,24 -6,8 -22,14 -10,0 -22,-14 -6,-8" fill="#57534E" stroke="#1C1917" stroke-width="1.5"/>
+                      <polygon points="0,-14 4,-4 14,-8 6,0 14,8 4,4 0,14 -4,4 -14,8 -6,0 -14,-8 -4,-4" fill="#D6D3D1"/>
+                    </g>
+                    <g transform="translate(182,92)">
+                      <polygon points="0,-18 5,-6 16,-10 8,0 16,10 5,6 0,18 -5,6 -16,10 -8,0 -16,-10 -5,-6" fill="#44403C" stroke="#1C1917" stroke-width="1.4"/>
+                    </g>
+                    <g transform="translate(75,145)">
+                      <polygon points="0,-22 6,-7 20,-12 9,0 20,12 6,7 0,22 -6,7 -20,12 -9,0 -20,-12 -6,-7" fill="#292524" stroke="#0C0A09" stroke-width="1.5"/>
+                    </g>
+                    <g transform="translate(135,112)">
+                      <polygon points="0,-14 4,-4 12,-8 5,0 12,8 4,4 0,14 -4,4 -12,8 -5,0 -12,-8 -4,-4" fill="#78716C" stroke="#1C1917" stroke-width="1.2"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-center text-burgundy-800 mt-2 font-medium">Star-shaped cluster aggregates</span>
+              </div>
+
+              <!-- Botanical Example: Rhubarb (Rheum rhaponticum) -->
+              <div class="rounded-2xl border border-burgundy-200 bg-emerald-50/40 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 mb-2 text-center">Botanical Example</span>
+                <div class="rounded-xl overflow-hidden bg-gradient-to-b from-green-100 to-emerald-200 border border-emerald-200 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <!-- Large Green Rhubarb Leaves at top -->
+                    <path d="M20 75 Q60 20 110 65 Q160 20 200 75 Q165 110 110 95 Q55 110 20 75 Z" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+                    <path d="M35 65 Q75 45 110 75 Q145 45 185 65" stroke="#86EFAC" stroke-width="2" fill="none"/>
+                    <!-- Thick Crimson-Red Rhubarb Stalks (Petioles) -->
+                    <path d="M95 210 L62 85 L76 82 L106 210 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.5"/>
+                    <path d="M105 210 L96 80 L112 80 L116 210 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+                    <path d="M115 210 L132 82 L148 86 L126 210 Z" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.5"/>
+                    <path d="M84 210 L42 98 L54 94 L94 210 Z" fill="#E11D48" stroke="#881337" stroke-width="1.5"/>
+                    <path d="M126 210 L164 96 L176 100 L135 210 Z" fill="#BE123C" stroke="#881337" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <span class="text-xs text-center font-bold text-burgundy-950 mt-2">
+                  Rhubarb (<em class="italic font-semibold">Rheum rhaponticum</em>)
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ======================================================= -->
+        <!-- CRYSTAL 4: ROSETTES                                     -->
+        <!-- ======================================================= -->
+        <article class="card-elevated rounded-3xl overflow-hidden bg-white flex flex-col">
+          <div class="bg-burgundy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-gold-300 font-bold">Form 04 • Radial Flower-Like</span>
+              <h4 class="font-serif text-2xl font-bold">4. ROSETTES</h4>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-burgundy-700 border border-gold-400/50 text-xs font-semibold">Same-Plane Radial</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <!-- Description -->
+            <p class="text-sm text-burgundy-900/90 leading-relaxed">
+              Has a <strong>central organic core</strong> from which calcium oxalate crystals are arranged in a <strong>radial flower-like manner</strong>. Occurs in parenchyma cells in <strong>Rhubarb rhizome</strong>, radiating from a common center in the <strong>same plane</strong>.
+            </p>
+
+            <!-- Dual Visual Grid: Microscopy + Botanical Plant Example -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Microscopy View -->
+              <div class="rounded-2xl border border-burgundy-200 bg-burgundy-50/50 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy-700 mb-2 text-center">Microscopic Appearance</span>
+                <div class="rounded-xl overflow-hidden bg-stone-200 border border-stone-300 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <rect width="220" height="220" fill="#D6D3D1"/>
+                    <!-- Row of square parenchyma cells -->
+                    <rect x="12" y="45" width="62" height="68" rx="8" fill="#E7E5E4" stroke="#78716C" stroke-width="2.5"/>
+                    <rect x="78" y="45" width="64" height="68" rx="8" fill="#E7E5E4" stroke="#78716C" stroke-width="2.5"/>
+                    <rect x="146" y="45" width="62" height="68" rx="8" fill="#E7E5E4" stroke="#78716C" stroke-width="2.5"/>
+                    <!-- Lower parenchyma tissue lines -->
+                    <path d="M10 135 Q110 120 210 140 M10 165 Q110 150 210 175" stroke="#A8A29E" stroke-width="3" fill="none"/>
+
+                    <!-- Rosette 1 (Flower-like radial around central core) -->
+                    <g transform="translate(43,79)">
+                      <circle cx="0" cy="0" r="22" fill="#57534E" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 2"/>
+                      <circle cx="0" cy="0" r="14" fill="#A8A29E"/>
+                      <circle cx="0" cy="0" r="5" fill="#292524"/>
+                    </g>
+                    <!-- Rosette 2 -->
+                    <g transform="translate(110,79)">
+                      <circle cx="0" cy="0" r="24" fill="#44403C" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 2"/>
+                      <circle cx="0" cy="0" r="15" fill="#D6D3D1"/>
+                      <circle cx="0" cy="0" r="6" fill="#1C1917"/>
+                    </g>
+                    <!-- Rosette 3 -->
+                    <g transform="translate(177,79)">
+                      <circle cx="0" cy="0" r="22" fill="#57534E" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 2"/>
+                      <circle cx="0" cy="0" r="14" fill="#A8A29E"/>
+                      <circle cx="0" cy="0" r="5" fill="#292524"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-center text-burgundy-800 mt-2 font-medium">Flower-like rosettes with central core</span>
+              </div>
+
+              <!-- Botanical Example: The Cascara Plant (Rhamnus purshiana) -->
+              <div class="rounded-2xl border border-burgundy-200 bg-emerald-50/40 p-3 flex flex-col">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 mb-2 text-center">Botanical Example</span>
+                <div class="rounded-xl overflow-hidden bg-gradient-to-b from-emerald-100 to-green-200 border border-emerald-200 aspect-square flex items-center justify-center">
+                  <svg viewBox="0 0 220 220" class="w-full h-full">
+                    <!-- Woody Branch -->
+                    <path d="M25 185 Q110 135 195 65" stroke="#57534E" stroke-width="5" fill="none"/>
+                    <!-- Veined Elliptical Cascara Leaves -->
+                    <g transform="translate(65,115) rotate(-35)">
+                      <ellipse cx="0" cy="0" rx="42" ry="20" fill="#15803D" stroke="#052E16" stroke-width="2"/>
+                      <line x1="-38" y1="0" x2="38" y2="0" stroke="#86EFAC" stroke-width="1.5"/>
+                    </g>
+                    <g transform="translate(145,75) rotate(-20)">
+                      <ellipse cx="0" cy="0" rx="44" ry="20" fill="#16A34A" stroke="#052E16" stroke-width="2"/>
+                      <line x1="-40" y1="0" x2="40" y2="0" stroke="#BBF7D0" stroke-width="1.5"/>
+                    </g>
+                    <g transform="translate(155,145) rotate(25)">
+                      <ellipse cx="0" cy="0" rx="40" ry="19" fill="#166534" stroke="#052E16" stroke-width="2"/>
+                      <line x1="-36" y1="0" x2="36" y2="0" stroke="#86EFAC" stroke-width="1.5"/>
+                    </g>
+                    <!-- Dark Purplish-Black Cascara Drupe Berries -->
+                    <g fill="#2E1065" stroke="#090D16" stroke-width="1.5">
+                      <circle cx="105" cy="145" r="8.5"/>
+                      <circle cx="122" cy="148" r="8.5"/>
+                      <circle cx="113" cy="161" r="8.5"/>
+                      <circle cx="96" cy="160" r="7.5"/>
+                    </g>
+                    <!-- Berry shine -->
+                    <g fill="#A855F7" opacity="0.6">
+                      <circle cx="102" cy="142" r="2.2"/>
+                      <circle cx="119" cy="145" r="2.2"/>
+                      <circle cx="110" cy="158" r="2.2"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs text-center font-bold text-burgundy-950 mt-2">
+                  The Cascara plant (<em class="italic font-semibold">Rhamnus purshiana</em>)
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- EMBEDDED QR CODE SECTION (ALWAYS VISIBLE + DOWNLOADABLE)  -->
+    <!-- ========================================================= -->
+    <section id="qrcode-section" class="scroll-mt-24">
+      <div class="burgundy-hero rounded-3xl p-8 sm:p-10 text-white border-2 border-gold-500 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold uppercase tracking-wider">
+              Scan For Instant Access
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+              Project Website QR Code
+            </h2>
+            <p class="text-burgundy-100 text-sm sm:text-base leading-relaxed">
+              Scan this QR code with any smartphone camera to open the <strong>Medicinal Plants (Pharmacognosy) Project — Calcium Oxalate Crystals Gallery (Group 4 Clinical 2026)</strong> webpage directly, or download it as a high-resolution PNG to attach to your printed poster or flyer.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="downloadQrPng()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-burgundy-950 font-bold text-sm shadow-lg transition cursor-pointer">
+                Download QR Code (PNG)
+              </button>
+              <button onclick="copyCurrentUrl()" class="px-5 py-2.5 rounded-xl bg-burgundy-950/70 hover:bg-burgundy-950 border border-gold-400/50 text-white font-semibold text-sm transition cursor-pointer">
+                Copy Website Link
+              </button>
+            </div>
+            <p id="copyFeedback" class="text-xs text-gold-300 font-semibold hidden">✓ Website link copied to clipboard!</p>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div class="p-5 rounded-3xl bg-white shadow-2xl border-4 border-gold-400 flex flex-col items-center">
+              <div id="inlineQrBox" class="w-48 h-48 flex items-center justify-center"></div>
+              <span class="mt-3 text-xs font-extrabold tracking-widest uppercase text-burgundy-900">SCAN FOR MORE</span>
+              <span class="text-[11px] font-semibold text-burgundy-600">Group 4 Clinical 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-burgundy-950 text-burgundy-200 border-t-2 border-gold-500/50 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+      <p class="font-serif text-lg font-bold text-white">
+        Medicinal Plants (Pharmacognosy) Project • Calcium Oxalate Crystals Gallery
+      </p>
+      <p class="text-sm text-gold-400 font-semibold">
+        Prepared by G4 Pharm D Clinical 2026 — First Level, Faculty of Pharmacy, Damanhour University
+      </p>
+      <p class="text-xs text-burgundy-300 max-w-3xl mx-auto pt-2">
+        References: Cao et al., <em>Chinese Medicine</em> (2017) 12:36 ("Advances in bio-active constituents, pharmacology and clinical applications of rhubarb"), Group 4 Rhubarb Clinical Flyer, &amp; Pharmacognosy Ca-Ox Poster.
+      </p>
+    </div>
+  </footer>
+
+  <!-- QR CODE MODAL -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden bg-burgundy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-gold-500 shadow-2xl text-center relative">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-900 font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Group 4 Clinical 2026</span>
+      <h3 class="font-serif text-2xl font-bold text-burgundy-900 mt-1 mb-4">Scan Website QR</h3>
+      <div class="p-4 rounded-2xl bg-burgundy-50 border border-burgundy-200 inline-flex flex-col items-center">
+        <div id="modalQrBox" class="w-48 h-48 flex items-center justify-center"></div>
+        <span class="mt-2 text-xs font-extrabold tracking-widest uppercase text-burgundy-900">SCAN FOR MORE</span>
+      </div>
+      <div class="mt-5 flex gap-2 justify-center">
+        <button onclick="downloadQrPng()" class="px-4 py-2 rounded-xl bg-burgundy-800 hover:bg-burgundy-900 text-white text-xs font-bold cursor-pointer">
+          Download PNG
+        </button>
+        <button onclick="closeQrModal()" class="px-4 py-2 rounded-xl bg-burgundy-100 hover:bg-burgundy-200 text-burgundy-900 text-xs font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERACTIVITY -->
+  <script>
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Figure 4 Interactive Pathway Highlighting
+    function highlightCompound(compoundKey) {
+      const lines = document.querySelectorAll('.fig4-line');
+      const compNodes = document.querySelectorAll('[data-node]');
+      const targetNodes = document.querySelectorAll('[data-target]');
+      const activeTargets = new Set();
+
+      lines.forEach((line) => {
+        if (line.dataset.from === compoundKey) {
+          line.style.opacity = '1';
+          line.style.strokeWidth = '3.4';
+          activeTargets.add(line.dataset.to);
+        } else {
+          line.style.opacity = '0.12';
+          line.style.strokeWidth = '1.5';
+        }
+      });
+
+      compNodes.forEach((node) => {
+        if (node.dataset.node === compoundKey) {
+          node.classList.add('fig4-active');
+          node.classList.remove('fig4-dimmed');
+        } else {
+          node.classList.remove('fig4-active');
+          node.classList.add('fig4-dimmed');
+        }
+      });
+
+      targetNodes.forEach((tNode) => {
+        if (activeTargets.has(tNode.dataset.target)) {
+          tNode.classList.add('fig4-active');
+          tNode.classList.remove('fig4-dimmed');
+        } else {
+          tNode.classList.remove('fig4-active');
+          tNode.classList.add('fig4-dimmed');
+        }
+      });
+
+      const labelMap = {
+        free_aq: 'Free anthraquinones → 7 pharmacological activities',
+        comb_aq: 'Combination anthraquinones → Purgative activity',
+        anthranone: 'Anthranone (Sennosides, Rheinosides) → Purgative activity',
+        stilbenes: 'Stilbenes → 5 pharmacological activities',
+        tannins: 'Tannins (Catechin, Epicatechin) → Antibacterial, Immunoregulatory, Radical scavenging',
+        butyrophenones: 'Butyrophenones (Lindleyin, Isolindleyin) → Anti-inflammatory',
+      };
+      document.getElementById('fig4SelectionLabel').textContent = labelMap[compoundKey] || '';
+    }
+
+    function highlightTarget(targetKey) {
+      const lines = document.querySelectorAll('.fig4-line');
+      const compNodes = document.querySelectorAll('[data-node]');
+      const targetNodes = document.querySelectorAll('[data-target]');
+      const activeCompounds = new Set();
+
+      lines.forEach((line) => {
+        if (line.dataset.to === targetKey) {
+          line.style.opacity = '1';
+          line.style.strokeWidth = '3.4';
+          activeCompounds.add(line.dataset.from);
+        } else {
+          line.style.opacity = '0.12';
+          line.style.strokeWidth = '1.5';
+        }
+      });
+
+      targetNodes.forEach((tNode) => {
+        if (tNode.dataset.target === targetKey) {
+          tNode.classList.add('fig4-active');
+          tNode.classList.remove('fig4-dimmed');
+        } else {
+          tNode.classList.remove('fig4-active');
+          tNode.classList.add('fig4-dimmed');
+        }
+      });
+
+      compNodes.forEach((cNode) => {
+        if (activeCompounds.has(cNode.dataset.node)) {
+          cNode.classList.add('fig4-active');
+          cNode.classList.remove('fig4-dimmed');
+        } else {
+          cNode.classList.remove('fig4-active');
+          cNode.classList.add('fig4-dimmed');
+        }
+      });
+
+      document.getElementById('fig4SelectionLabel').textContent =
+        'Highlighted active chemical groups responsible for selected efficacy';
+    }
+
+    function resetFig4() {
+      document.querySelectorAll('.fig4-line').forEach((line) => {
+        line.style.opacity = '1';
+        line.style.strokeWidth = '1.8';
+      });
+      document.querySelectorAll('.fig4-node').forEach((node) => {
+        node.classList.remove('fig4-active', 'fig4-dimmed');
+      });
+      document.getElementById('fig4SelectionLabel').textContent =
+        'Showing all ingredient-efficacy relationships';
+    }
+
+    // Pharmacology Search Filter
+    function filterPharmaCards() {
+      const query = document.getElementById('pharmaSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.pharma-card');
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    // QR Code Generation (on window load)
+    window.addEventListener('load', () => {
+      const targetUrl =
+        window.location.href && window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://pharmacognosy-group4-clinical-2026.edu';
+
+      const qrOptions = {
+        text: targetUrl,
+        width: 184,
+        height: 184,
+        colorDark: '#4A0E23',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H,
+      };
+
+      const inlineBox = document.getElementById('inlineQrBox');
+      const modalBox = document.getElementById('modalQrBox');
+      if (inlineBox && typeof QRCode !== 'undefined') {
+        new QRCode(inlineBox, qrOptions);
+      }
+      if (modalBox && typeof QRCode !== 'undefined') {
+        new QRCode(modalBox, qrOptions);
+      }
+    });
+
+    function openQrModal() {
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    function downloadQrPng() {
+      const canvas = document.querySelector('#inlineQrBox canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'Pharmacognosy_Group4_Clinical_2026_QR.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function copyCurrentUrl() {
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('copyFeedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 3000);
+    }
+  </script>
+</body>
+</html>
